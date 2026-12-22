@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="data:,">
+  <title>Askerosito — Comida callejera a domicilio</title>
+  <meta name="description" content="Demo: pide hamburguesas, perros calientes, pepitos y bebidas de Askerosito. Carrito, delivery y pedidos en tiempo real al panel del local.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top strip -->
+  <div class="top-strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>PEDIDOS ABIERTOS</span><span class="strip-star">✳</span>
+      <span>DELIVERY RÁPIDO</span><span class="strip-star">✳</span>
+      <span>HAMBURGUESAS DE CALLE</span><span class="strip-star">✳</span>
+      <span>PEDIDOS ABIERTOS</span><span class="strip-star">✳</span>
+      <span>DELIVERY RÁPIDO</span><span class="strip-star">✳</span>
+      <span>HAMBURGUESAS DE CALLE</span><span class="strip-star">✳</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Askerosito, inicio">
+      <span class="brand-badge" aria-hidden="true">A</span>
+      <span class="brand-text">
+        <span class="brand-name">ASKEROSITO</span>
+        <span class="brand-sub">COMIDA DE CALLE</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <a href="#menu">Menú</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <button class="cart-trigger" id="cartTrigger" type="button" aria-haspopup="dialog" aria-controls="cartModal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/>
+      </svg>
+      <span class="cart-trigger-label">Carrito</span>
+      <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot"></span> Demo interactiva · pedidos de ejemplo</p>
+          <h1 class="hero-title">
+            <span>COMIDA</span>
+            <span class="hero-title-accent">DE CALLE.</span>
+            <span>HECHA PARA</span>
+            <span>TI.</span>
+          </h1>
+          <p class="hero-lead">Hamburguesas, perros calientes y pepitos con sazón urbana. Arma tu pedido, pon tu dirección y envíalo al panel del local en tiempo real.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Ver el menú <span aria-hidden="true">↘</span></a>
+            <button class="btn btn-ghost" type="button" id="heroCartBtn">Armar mi pedido</button>
+          </div>
+          <div class="hero-meta">
+            <span><strong id="etaHero">25–35 min</strong> entrega estimada</span>
+            <span class="hero-meta-sep" aria-hidden="true"></span>
+            <span>Sin registro · sin apps</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art-ring"></div>
+          <div class="hero-art-card">
+            <span class="hero-art-chip">DEMO</span>
+            <div class="burger-illustration">
+              <span class="bun-top"></span>
+              <span class="lettuce"></span>
+              <span class="patty"></span>
+              <span class="cheese"></span>
+              <span class="bun-bottom"></span>
+            </div>
+            <p class="hero-art-caption">LA TÓXICA</p>
+            <p class="hero-art-note">Verde. Intensa. Tu nueva favorita.</p>
+          </div>
+          <div class="hero-art-sticker">PIDÉ<br>YA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu-section" id="menu">
+      <div class="section-head">
+        <div>
+          <p class="kicker"><span class="kicker-dot"></span> Carta completa</p>
+          <h2 class="section-title">ELIGE TU <span>ANTOJO</span></h2>
+        </div>
+        <p class="section-note">Precios ilustrativos de la demo. Moneda local. El negocio debe confirmar carta y valores reales antes de publicar.</p>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorías del menú"></div>
+
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Delivery / how it works -->
+    <section class="delivery-section" id="delivery">
+      <div class="delivery-inner">
+        <div class="delivery-copy">
+          <p class="kicker"><span class="kicker-dot"></span> Cómo funciona</p>
+          <h2 class="section-title">TRES PASOS.<br><span>Y A COMER.</span></h2>
+          <p class="delivery-lead">Nada de formularios interminables. Armas el pedido, dices dónde vas y el local lo recibe al instante en su pantalla.</p>
+          <div class="steps">
+            <div class="step"><span class="step-num">01</span><p><strong>Arma tu pedido</strong><br>Agrega productos y ajusta cantidades.</p></div>
+            <div class="step"><span class="step-num">02</span><p><strong>Da tu dirección</strong><br>Nombre, teléfono y punto de referencia.</p></div>
+            <div class="step"><span class="step-num">03</span><p><strong>Envíalo al local</strong><br>El pedido aparece en el panel y empiezan a prepararlo.</p></div>
+          </div>
+        </div>
+        <aside class="eta-card" aria-labelledby="etaTitle">
+          <p class="eta-card-label" id="etaTitle">TIEMPO ESTIMADO</p>
+          <p class="eta-card-value" id="etaValue">25–35 <span>min</span></p>
+          <div class="eta-bar"><span id="etaBar"></span></div>
+          <p class="eta-card-note" id="etaNote">Calculado en esta demo con base en la cantidad de productos. El tiempo real lo confirma el local.</p>
+          <ul class="eta-list">
+            <li><span class="eta-check">✓</span> Pedido pequeño: 20–30 min</li>
+            <li><span class="eta-check">✓</span> Pedido grande: 30–45 min</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="contact-section" id="contacto">
+      <div class="contact-card">
+        <div>
+          <p class="kicker"><span class="kicker-dot"></span> ¿Listo para pedir?</p>
+          <h2 class="contact-title">TU PEDIDO, <span>EN UN CLIC.</span></h2>
+          <p class="contact-text">Abre el carrito, completa tus datos y envía el pedido. El local lo ve en su panel en tiempo real y va organizando la cocina.</p>
+        </div>
+        <button class="btn btn-primary btn-large" type="button" id="contactCartBtn">Abrir carrito <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-badge brand-badge-sm" aria-hidden="true">A</span>
+      <span>ASKEROSITO <span class="footer-dim">/ DEMO</span></span>
+    </div>
+    <p>Web de demostración. Productos, precios y tiempos son ejemplos, no datos verificados del negocio.</p>
+    <p class="footer-tech">HTML · CSS · JS · servidor Node sin dependencias</p>
+  </footer>
+
+  <!-- Cart modal -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="modal-head">
+        <div>
+          <p class="kicker"><span class="kicker-dot"></span> Tu pedido</p>
+          <h2 class="modal-title" id="cartTitle">REVISAR PEDIDO</h2>
+        </div>
+        <button class="icon-btn" type="button" id="closeCart" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="cart-items" id="cartItems"></div>
+
+        <form class="delivery-form" id="deliveryForm" novalidate>
+          <h3 class="form-title">DATOS DE DELIVERY</h3>
+          <div class="form-grid">
+            <label class="field">
+              <span>Nombre *</span>
+              <input type="text" id="fieldName" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+              <small class="field-error" data-error-for="fieldName"></small>
+            </label>
+            <label class="field">
+              <span>Teléfono *</span>
+              <input type="tel" id="fieldPhone" name="telefono" autocomplete="tel" placeholder="Ej. 600 000 000" required>
+              <small class="field-error" data-error-for="fieldPhone"></small>
+            </label>
+            <label class="field field-full">
+              <span>Dirección escrita *</span>
+              <input type="text" id="fieldAddress" name="direccion" autocomplete="street-address" placeholder="Calle, número, piso (opcional si usas tu ubicación)" required>
+              <small class="field-error" data-error-for="fieldAddress"></small>
+            </label>
+
+            <div class="field field-full location-block">
+              <span class="location-label">O comparte tu punto en tiempo real</span>
+              <div class="segmented" role="radiogroup" aria-label="Tipo de punto de entrega">
+                <label class="segment">
+                  <input type="radio" name="locationMode" value="actual" checked>
+                  <span>📍 Punto actual</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="locationMode" value="live">
+                  <span>🛰️ En tiempo real</span>
+                </label>
+              </div>
+              <button class="geo-btn" type="button" id="useLocation">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                Usar mi ubicación
+              </button>
+              <p class="geo-status" id="geoStatus" aria-live="polite">Elige un modo y pulsa “Usar mi ubicación”. El mapa viaja con el pedido al local.</p>
+              <a class="geo-map-link" id="geoMapLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver punto en el mapa ↗</a>
+            </div>
+
+            <label class="field field-full">
+              <span>Punto de referencia</span>
+              <input type="text" id="fieldRef" name="referencia" placeholder="Ej. frente al parque, portón negro">
+            </label>
+          </div>
+          <p class="form-hint">* Campos obligatorios. Tus datos no se guardan: solo viajan con el pedido al local.</p>
+        </form>
+      </div>
+
+      <div class="modal-foot">
+        <div class="cart-summary">
+          <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+          <div class="summary-row"><span>Entrega estimada</span><strong id="cartEta">25–35 min</strong></div>
+          <div class="summary-row summary-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+        </div>
+        <button class="btn btn-primary btn-send" type="button" id="sendOrder">
+          Enviar pedido al local <span aria-hidden="true">↗</span>
+        </button>
+        <p class="send-note" id="sendNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

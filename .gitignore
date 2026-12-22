@@ -1,0 +1,8 @@
+﻿node_modules/
+pedidos.json
+panel-pin.txt
+server.log
+server.err
+tunnel.log
+tunnel.err
+.DS_Store

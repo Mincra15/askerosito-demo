@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="data:,">
+  <title>Acceso del local — Askerosito (demo)</title>
+  <meta name="description" content="Acceso exclusivo para el establecimiento. Panel privado de pedidos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <a class="brand" href="/" aria-label="Volver a la web de Askerosito">
+      <span class="brand-badge" aria-hidden="true">A</span>
+      <span class="brand-text">
+        <span class="brand-name">ASKEROSITO</span>
+        <span class="brand-sub">ACCESO DEL LOCAL</span>
+      </span>
+    </a>
+
+    <section class="login-card" id="loginCard" aria-labelledby="loginTitle">
+      <p class="kicker"><span class="kicker-dot"></span> Zona restringida</p>
+      <h1 class="login-title" id="loginTitle">SOLO <span>LOCAL</span></h1>
+      <p class="login-copy">Esta pantalla es exclusiva para quien recibe y organiza los pedidos. Ingresa el PIN para abrir el panel.</p>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>PIN del panel</span>
+          <input type="password" id="pinInput" name="pin" inputmode="numeric" autocomplete="current-password"
+            maxlength="12" placeholder="••••••" aria-describedby="loginError" required autofocus>
+          <small class="field-error" id="loginError" role="alert"></small>
+        </label>
+        <button class="btn btn-primary btn-login" type="submit">
+          <span class="btn-label">Entrar al panel</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <p class="login-foot">
+        El PIN se genera al iniciar el servidor y se guarda en <code>panel-pin.txt</code>. También puedes definirlo con <code>PANEL_PIN=...</code>.
+      </p>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

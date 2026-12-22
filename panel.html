@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" href="data:,">
+  <title>Panel del local — Askerosito (demo)</title>
+  <meta name="description" content="Panel de pedidos en tiempo real del establecimiento. Demo local.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="panel-page">
+  <header class="panel-header">
+    <div class="panel-header-inner">
+      <a class="brand" href="/" aria-label="Volver a la web de Askerosito">
+        <span class="brand-badge" aria-hidden="true">A</span>
+        <span class="brand-text">
+          <span class="brand-name">ASKEROSITO</span>
+          <span class="brand-sub">PANEL DEL LOCAL</span>
+        </span>
+      </a>
+      <div class="panel-header-actions">
+        <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveText">Conectando…</span></span>
+        <button class="icon-btn" type="button" id="soundToggle" aria-pressed="true" title="Activar o silenciar aviso de nuevo pedido">🔔</button>
+        <a class="panel-back" href="/">Ver web ↗</a>
+        <button class="panel-back panel-logout" type="button" id="logoutBtn" title="Cerrar acceso al panel">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="panel-main">
+    <section class="panel-intro">
+      <div>
+        <p class="kicker"><span class="kicker-dot"></span> Recepción de pedidos · demo</p>
+        <h1 class="panel-title">COCINA,<br><span>EN ORDEN.</span></h1>
+        <p class="panel-subtitle">Los pedidos llegan aquí en tiempo real. Cambia el estado a medida que avanzan.</p>
+      </div>
+      <p class="panel-notify" id="lastEvent">Esperando pedidos…</p>
+    </section>
+
+    <section class="stats" aria-label="Resumen de pedidos">
+      <div class="stat"><span class="stat-label">Pendientes</span><strong class="stat-value" id="statPendientes">0</strong></div>
+      <div class="stat"><span class="stat-label">En preparación</span><strong class="stat-value" id="statPreparacion">0</strong></div>
+      <div class="stat"><span class="stat-label">Listos</span><strong class="stat-value" id="statListos">0</strong></div>
+      <div class="stat stat-total"><span class="stat-label">Total del día</span><strong class="stat-value" id="statTotal">$0</strong></div>
+    </section>
+
+    <div class="panel-toolbar">
+      <div class="panel-filters" id="panelFilters" role="group" aria-label="Filtrar pedidos">
+        <button class="tab is-active" type="button" data-filter="todos">Todos</button>
+        <button class="tab" type="button" data-filter="pendiente">Pendientes</button>
+        <button class="tab" type="button" data-filter="en_preparacion">En preparación</button>
+        <button class="tab" type="button" data-filter="listo">Listos</button>
+        <button class="tab" type="button" data-filter="entregado">Entregados</button>
+      </div>
+      <p class="panel-count"><span id="panelCount">0</span> pedidos</p>
+    </div>
+
+    <section class="orders" id="orders" aria-live="polite"></section>
+  </main>
+
+  <script src="panel.js"></script>
+</body>
+</html>

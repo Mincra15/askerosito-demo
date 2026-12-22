@@ -1,0 +1,21 @@
+ASKEROSITO — LINKS DE LA DEMO (actualizados)
+
+Link donde piden los clientes:
+https://fighter-fcc-athens-attacked.trycloudflare.com/
+
+Link del panel del local:
+https://fighter-fcc-athens-attacked.trycloudflare.com/panel
+
+PIN del panel:
+141501
+
+Link para compartir por WhatsApp:
+https://wa.me/?text=%F0%9F%8D%94%20Ped%C3%AD%20en%20Askerosito%20(demo)%3A%20https%3A%2F%2Ffighter-fcc-athens-attacked.trycloudflare.com%2F%0AEliges%20hamburguesas%2C%20perros%20calientes%2C%20pepitos%20y%20bebidas.%20El%20pedido%20llega%20directo%20al%20panel%20del%20local.
+
+IMPORTANTE: estos enlaces son temporales. Funcionan mientras sigan corriendo el servidor y el túnel. Si se apagan, el enlace cambia.
+
+Para levantarlos de nuevo como procesos independientes de Windows:
+
+powershell -Command "$n = Start-Process -FilePath 'C:\Program Files\nodejs\node.exe' -ArgumentList '\"C:\Users\jerem\askerosito-demo\server.js\"' -WindowStyle Hidden -PassThru; Start-Sleep -Seconds 2; $c = Start-Process -FilePath 'C:\Users\jerem\AppData\Local\npm-cache\_npx\8a26fc3a61fe4212\node_modules\cloudflared\bin\cloudflared.exe' -ArgumentList 'tunnel --url http://localhost:4173 --protocol http2' -WindowStyle Hidden -PassThru -RedirectStandardError 'C:\Users\jerem\askerosito-demo\tunnel.err'; Write-Output ('server=' + $n.Id + ' tunnel=' + $c.Id)"
+
+El link nuevo aparece en C:\Users\jerem\askerosito-demo\tunnel.err dentro de los primeros minutos.
